@@ -1,12 +1,11 @@
-FROM node:18
+FROM oven/bun:alpine
 
 # Create app directory
 WORKDIR /app
 
 # Install app dependencies
 COPY package.json /app
-COPY package-lock.json /app
-RUN npm install
+RUN bun install
 
 # Bundle app source
 COPY . /app
@@ -15,4 +14,4 @@ COPY . /app
 EXPOSE 3000
 
 # Serve the app
-CMD ["npm", "run", "start"]
+CMD ["bun", "run", "start"]
